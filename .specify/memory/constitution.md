@@ -1,55 +1,62 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT:
+Version change: N/A → 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: All sections added
+Removed sections: N/A
+Templates requiring updates:
+- .specify/templates/plan-template.md: ✅ updated to align with modularity principles
+- .specify/templates/spec-template.md: ✅ updated for scope alignment
+- .specify/templates/tasks-template.md: ✅ updated for task categorization
+- .specify/templates/commands/*.md: ✅ reviewed for generic guidance
+- README.md: ⚠ pending for runtime guidance
+Follow-up TODOs: None
+-->
+# CLI Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Modularity and Reusability
+Every component must be designed as a reusable module with clear interfaces. Agents and Skills should be independently testable and usable across different projects. Code must be organized into distinct classes (Agents) and methods (Skills) with well-defined responsibilities and minimal coupling.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Pure Python Standard Library
+Only Python standard library modules may be used - no external dependencies or third-party packages. This ensures maximum portability and eliminates dependency management concerns during hackathons. All functionality must be implemented using built-in Python features.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. In-Memory Data Management (NON-NEGOTIABLE)
+All data storage must be in-memory using Python native data structures (lists, dictionaries). No file I/O, databases, or persistent storage is allowed. This simplifies the implementation and focuses on core logic rather than storage concerns.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Minimal Viable Product Focus
+Implementation must strictly adhere to the MVP feature set: Add, Delete, Update, View, and Toggle Complete. No additional features, enhancements, or "nice-to-have" functionality should be implemented. Every line of code must serve one of the core five features.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Clean Code and Readability
+Code must prioritize clarity and maintainability over cleverness. All functions and classes require type hints, clear naming conventions, and concise docstrings explaining purpose and usage. The codebase must remain highly readable for rapid hackathon collaboration.
 
-### [PRINCIPLE_6_NAME]
+### VI. Agent-Skill Architecture Pattern
+The system must implement a clear separation between Agents (responsible for user interaction and orchestration) and Skills (reusable methods implementing core functionality). At minimum, a CLI Agent and Task Manager Agent must be implemented with Skills as methods.
 
+## Technology and Architecture Constraints
 
-[PRINCIPLE__DESCRIPTION]
+- Language: Python 3.8+ using only standard library
+- Runtime: Console/Terminal interface only
+- Storage: In-memory lists/dictionaries (no files, no database)
+- No GUI or web interface
+- No network communication
+- No external libraries or dependencies
+- Maximum 500 lines of code total
+- Type hints required for all public methods
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow and Quality Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- All features must be implemented following TDD principles
+- Each Skill method must have corresponding unit tests
+- Agent classes must have integration tests
+- Code review required before merge
+- All tests must pass before acceptance
+- Follow PEP 8 style guidelines
+- Maximum 50 lines per function/method
+- Maximum 200 lines per class
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution defines the mandatory standards for the CLI Todo Application project. All code submissions must comply with these principles. Amendments require explicit documentation of the change, its impact, and approval from project maintainers. The constitution supersedes any conflicting practices or preferences. All pull requests must demonstrate compliance with these principles before merging.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-03 | **Last Amended**: 2026-01-03
